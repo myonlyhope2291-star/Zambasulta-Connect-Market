@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function userIsVerifiedSeller() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles.hasAny(['seller'])
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.sellerVerificationStatus == 'verified';
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.roles == ['buyer']
+        && request.resource.data.accountStatus == 'active';
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'photoURL', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /seller_applications/{applicationId} {
+      allow create: if signedIn()
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly([
+          'applicantUid', 'applicantEmail', 'businessName', 'sellerType',
+          'location', 'businessDescription', 'status', 'submittedAt',
+          'reviewedAt', 'reviewedBy'
+        ]);
+      allow read: if signedIn() && resource.data.applicantUid == request.auth.uid || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if resource.data.status == 'published' || isAdmin()
+        || (signedIn() && resource.data.sellerUid == request.auth.uid);
+      allow create: if userIsVerifiedSeller()
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.status in ['draft', 'pending_review'];
+      allow update: if userIsVerifiedSeller()
+        && resource.data.sellerUid == request.auth.uid
+        && request.resource.data.sellerUid == resource.data.sellerUid
+        && request.resource.data.status in ['draft', 'pending_review'];
+      allow delete: if isAdmin();
+    }
+
+    match /carts/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if isOwner(uid);
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn() && (
+        resource.data.buyerUid == request.auth.uid ||
+        resource.data.sellerUids.hasAny([request.auth.uid]) || isAdmin()
+      );
+      allow create: if signedIn()
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.status == 'pending_confirmation';
+      // Order state transitions must be performed by trusted server code.
+      allow update, delete: if false;
+    }
+
+    // Payment, refunds, settlements, wallet ledger and audit logs are server-owned.
+    match /payments/{id} { allow read, write: if isAdmin(); }
+    match /refunds/{id} { allow read, write: if isAdmin(); }
+    match /settlements/{id} { allow read, write: if isAdmin(); }
+    match /wallet_transactions/{id} { allow read, write: if isAdmin(); }
+    match /audit_logs/{id} { allow read: if isAdmin(); allow write: if false; }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

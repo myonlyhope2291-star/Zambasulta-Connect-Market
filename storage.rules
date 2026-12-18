@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function verifiedSeller() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.roles.hasAny(['seller'])
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.sellerVerificationStatus == 'verified';
+    }
+
+    match /product-images/{sellerUid}/{fileName} {
+      allow read: if true;
+      allow create, update: if verifiedSeller()
+        && request.auth.uid == sellerUid
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if isAdmin() || (verifiedSeller() && request.auth.uid == sellerUid);
+    }
+
+    // Private verification documents are intentionally not enabled in this starter.
+    match /verification-documents/{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

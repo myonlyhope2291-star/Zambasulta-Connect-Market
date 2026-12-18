@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#073d3b" />
+  <meta name="description" content="ZAMBASULTA Connect Market — Bridging Businesses, Building Trust across Zamboanga, Basilan, Sulu and Tawi-Tawi." />
+  <title>ZAMBASULTA Connect Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> One marketplace. Many communities. Shared opportunities. <a href="#heritage">Explore our heritage <span aria-hidden="true">→</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ZAMBASULTA home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M8 42h40L29 47 8 42Z" fill="#d7ad55"/><path d="M28 7v34" stroke="#f6f0df" stroke-width="2.2"/><path d="M26 11 10 36h16V11Z" fill="#e7bd62"/><path d="M30 15 46 36H30V15Z" fill="#f7f0df"/><path d="M5 42c7 3 13 3 20 0 7 3 14 3 26 0" fill="none" stroke="#f7f0df" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span class="brand-copy"><strong>ZAMBASULTA</strong><small>CONNECT MARKET</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#marketplace">Marketplace</a>
+      <a href="#heritage">Heritage</a>
+      <a href="#trade">Trade</a>
+      <a href="#business">Business Hub</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" aria-label="Focus search" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-button cart-button" id="cartOpen" aria-label="Open cart"> <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="button button-outline sign-in" id="signInBtn">Sign in</button>
+      <button class="button button-gold" id="sellBtn">Start selling <span>↗</span></button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav"><a href="#marketplace">Marketplace</a><a href="#heritage">Heritage</a><a href="#trade">Trade</a><a href="#business">Business Hub</a></div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-pattern"></div><div class="hero-content">
+        <div class="eyebrow light"><span></span> THE REGIONAL MARKETPLACE</div>
+        <h1>Closer markets.<br><em>Stronger</em> communities.</h1>
+        <p>Discover local businesses, connect with trusted suppliers, and bring the best of our islands together — all in one place.</p>
+        <div class="hero-ctas"><a class="button button-gold button-large" href="#marketplace">Explore marketplace <span>→</span></a><a class="text-link light-link" href="#business">I'm a local business <span>↗</span></a></div>
+        <div class="hero-trust"><div class="avatar-stack"><i>Z</i><i>B</i><i>S</i><i>T</i></div><span>Built for our communities</span><b>•</b><span>Zamboanga · Basilan · Sulu · Tawi-Tawi</span></div>
+      </div>
+      <div class="hero-art" aria-label="Stylized vinta sailboat on ocean waves">
+        <div class="sun"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <svg class="vinta" viewBox="0 0 540 430" role="img" aria-label="Illustration of a traditional colorful vinta sailboat">
+          <path d="M269 35 151 272h118V35Z" fill="#e8b95d"/><path d="M282 73 411 272H282V73Z" fill="#f4eee0"/><path d="m269 35-41 83 41 24 43-69-43-38Z" fill="#b65c50" opacity=".9"/><path d="m228 118-77 154h118V142l-41-24Z" fill="#f4eee0"/><path d="M282 73v228" stroke="#f8f1df" stroke-width="8" stroke-linecap="round"/><path d="M93 285q176 45 354 0l-48 53q-128 37-257 0l-49-53Z" fill="#d7ad55"/><path d="M112 297q155 33 316 0" fill="none" stroke="#073d3b" stroke-width="5"/><path d="M36 354q54-20 108 0t108 0 108 0 108 0" fill="none" stroke="#e7bd62" stroke-width="5" stroke-linecap="round"/><path d="M8 389q54-20 108 0t108 0 108 0 108 0 92 0" fill="none" stroke="#dcebe3" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          <path d="M269 27v274" stroke="#f4eee0" stroke-width="8" stroke-linecap="round"/><path d="M262 24h15" stroke="#d7ad55" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <div class="art-label"><span class="art-label-line"></span><span>Rooted in our islands<br><b>Connected by opportunity</b></span></div>
+      </div>
+      <div class="hero-bottom"><span>01 / 04</span><span class="hero-bottom-line"></span><span>DISCOVER OUR REGION</span></div>
+    </section>
+
+    <section class="search-section" id="searchArea">
+      <div class="search-wrap"><div class="search-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div><input id="searchInput" type="search" placeholder="What are you looking for today? Try ‘motorcycle parts’ or ‘Yakan weave’" aria-label="Search products and businesses"><select id="locationFilter" aria-label="Filter by location"><option value="all">All locations</option><option>Zamboanga City</option><option>Basilan</option><option>Sulu</option><option>Tawi-Tawi</option></select><button class="button button-teal" id="searchBtn">Search <span>→</span></button></div>
+      <div class="search-hints"><span>Popular:</span><button data-search="school uniforms">School uniforms</button><button data-search="motorcycle parts">Motorcycle parts</button><button data-search="handwoven">Handwoven crafts</button><button data-search="construction">Construction supplies</button></div>
+    </section>
+
+    <section class="section categories-section" id="marketplace">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> FIND WHAT YOU NEED</div><h2>Explore the marketplace</h2><p>Everyday essentials and regional finds, all within reach.</p></div><a class="text-link" href="#products">View all products <span>→</span></a></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card selected" data-category="all"><span class="category-icon icon-all">✳</span><b>All products</b><small>Browse everything</small></button>
+        <button class="category-card" data-category="Motorcycle & Vehicle"><span class="category-icon icon-moto">⌁</span><b>Motorcycle & vehicle</b><small>Parts and accessories</small></button>
+        <button class="category-card" data-category="Construction"><span class="category-icon icon-build">▥</span><b>Construction</b><small>Materials and tools</small></button>
+        <button class="category-card" data-category="Clothing & Apparel"><span class="category-icon icon-clothes">◈</span><b>Clothing & apparel</b><small>Everyday and workwear</small></button>
+        <button class="category-card" data-category="Footwear"><span class="category-icon icon-shoes">⌑</span><b>Footwear</b><small>Shoes and sandals</small></button>
+        <button class="category-card" data-category="General Merchandise"><span class="category-icon icon-home">⌂</span><b>Home & essentials</b><small>Everyday necessities</small></button>
+        <button class="category-card" data-category="Agricultural & Marine"><span class="category-icon icon-marine">〰</span><b>Agri & marine</b><small>For land and sea</small></button>
+        <button class="category-card" data-category="Food & Local Products"><span class="category-icon icon-food">❋</span><b>Food & local</b><small>Made in our region</small></button>
+      </div>
+    </section>
+
+    <section class="heritage-band" id="heritage">
+      <div class="heritage-text"><div class="eyebrow light"><span></span> OUR CULTURE, OUR CRAFT</div><h2>Every thread tells<br>a <em>story.</em></h2><p>A dedicated home for the makers, traditions, and cultural belongings of our diverse communities. Discover authentic craftsmanship and the people behind every piece.</p><a class="button button-ivory" href="#heritageCollections">Explore ZAMBASULTA Heritage <span>→</span></a><div class="heritage-note"><span class="heritage-seal">✳</span><span>Respectfully shared.<br><b>Community represented.</b></span></div></div>
+      <div class="heritage-visual"><div class="weave weave-one"></div><div class="weave weave-two"></div><div class="weave-weave-label">CULTURE<br><b>IN EVERY THREAD</b></div><div class="heritage-floating"><span>FEATURED COLLECTION</span><b>Living traditions.<br>Made to be shared.</b><small>Artisan stories · Local craft · Heritage</small></div></div>
+    </section>
+
+    <section class="section heritage-collections" id="heritageCollections">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> MEET OUR COMMUNITIES</div><h2>Heritage lives here</h2><p>Explore cultural collections with respect for the people and knowledge behind them.</p></div><a class="text-link" href="#products" data-heritage-filter>Discover heritage <span>→</span></a></div>
+      <div class="community-grid">
+        <button class="community-card yakan" data-search="Yakan"><span class="community-art textile-art"></span><span class="community-info"><small>BASILAN</small><b>Yakan Heritage</b><span>Weaving · Tennun · Artisan crafts</span></span><span class="community-arrow">↗</span></button>
+        <button class="community-card tausug" data-search="Tausug"><span class="community-art pis-art"></span><span class="community-info"><small>SULU & BEYOND</small><b>Tausug Heritage</b><span>Pis Syabit · Textiles · Craft</span></span><span class="community-arrow">↗</span></button>
+        <button class="community-card sama" data-search="Sama"><span class="community-art tepo-art"></span><span class="community-info"><small>TAWI-TAWI & BEYOND</small><b>Sama Heritage</b><span>Tepo · Pandan craft · Artistry</span></span><span class="community-arrow">↗</span></button>
+        <button class="community-card zamboanga" data-search="Zamboanga"><span class="community-art vinta-art"></span><span class="community-info"><small>ZAMBOANGA</small><b>Zamboanga Heritage</b><span>Vinta · Chavacano · Local art</span></span><span class="community-arrow">↗</span></button>
+      </div>
+      <div class="heritage-principle"><span>✳</span><p><b>More than a product listing.</b> Our Heritage Story feature gives artisans space to share the maker, origin, materials, techniques, and cultural background — on their terms.</p><a href="#business">Share your story →</a></div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading product-heading"><div><div class="eyebrow"><span></span> FROM BUSINESSES IN OUR REGION</div><h2>Find your next essential</h2><p>Explore a preview of the kinds of products our marketplace will bring together.</p></div><div class="product-controls"><select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button class="filter-button" id="clearFilters">Clear filters ×</button></div></div>
+      <div class="active-filter" id="activeFilter" hidden></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No matching products yet</h3><p>Try another search or clear your filters.</p><button class="button button-teal" id="resetSearch">Show all products</button></div>
+      <div class="sample-note">Marketplace preview · Sample listings are illustrative and are not live seller offers.</div>
+    </section>
+
+    <section class="trade-section" id="trade"><div class="trade-graphic"><div class="trade-circle circle-a"></div><div class="trade-circle circle-b"></div><div class="trade-box">Z<br><small>TRADE</small></div><span class="trade-star star-a">✳</span><span class="trade-star star-b">✳</span></div><div class="trade-copy"><div class="eyebrow light"><span></span> BUILT FOR LOCAL BUSINESS</div><h2>Buy together.<br><em>Grow together.</em></h2><p>From wholesale supplies to group buying, ZAMBASULTA Trade will help regional businesses connect with suppliers and source smarter.</p><ul><li>Wholesale listings and bulk pricing</li><li>Supplier quotations and business inquiries</li><li>Group buying with separate buyer orders</li></ul><a class="button button-gold" href="#business">Explore business opportunities <span>→</span></a></div></section>
+
+    <section class="section business-section" id="business"><div class="business-card"><div class="business-copy"><div class="eyebrow"><span></span> YOUR BUSINESS, MORE CONNECTED</div><h2>Take your store<br><em>across the islands.</em></h2><p>Bring your products online, reach more customers, and manage your business from one simple dashboard.</p><div class="business-benefits"><span>✓ Your own storefront</span><span>✓ Product and order tools</span><span>✓ Regional customer reach</span></div><button class="button button-teal button-large" id="businessJoin">Become a seller <span>→</span></button></div><div class="dashboard-preview"><div class="dash-top"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><small>BUSINESS HUB PREVIEW</small></div><div class="dash-welcome">Good day, local business <span>✦</span></div><div class="dash-stats"><div><small>Store visits</small><b>1,284</b><i>↗ 12.8%</i></div><div><small>Orders</small><b>38</b><i>↗ 8.4%</i></div></div><div class="dash-chart"><span style="height:28%"></span><span style="height:42%"></span><span style="height:35%"></span><span style="height:58%"></span><span style="height:49%"></span><span style="height:74%"></span><span style="height:88%"></span><span style="height:68%"></span><span style="height:100%"></span><span style="height:81%"></span><span style="height:93%"></span><span style="height:100%"></span></div><div class="dash-foot"><span>Store activity</span><span>Illustrative dashboard</span></div></div></div></section>
+
+    <section class="section values-section"><div class="section-heading centered"><div class="eyebrow"><span></span> WHY ZAMBASULTA</div><h2>Commerce with a community spirit.</h2><p>We want every transaction to create more than a sale — a stronger connection.</p></div><div class="values-grid"><div><span class="value-icon">⌖</span><b>Regional by nature</b><p>One connected marketplace for our island communities and local businesses.</p></div><div><span class="value-icon">◇</span><b>Trust comes first</b><p>Seller verification, clear policies, reporting, and safer ways to transact.</p></div><div><span class="value-icon">✳</span><b>Culture belongs</b><p>Make room for artisans, heritage, and the stories that deserve to be seen.</p></div><div><span class="value-icon">↗</span><b>Opportunity for all</b><p>Help small businesses reach new customers and grow beyond their town.</p></div></div></section>
+
+    <section class="newsletter"><div><div class="eyebrow light"><span></span> BE PART OF THE CONNECTION</div><h2>Our region has more to offer.</h2><p>Be part of a growing community of buyers, sellers, and makers.</p></div><form id="interestForm"><label class="sr-only" for="interestEmail">Email address</label><input type="email" id="interestEmail" placeholder="Enter your email address" required><button class="button button-gold" type="submit">Keep me updated <span>→</span></button><small id="interestMessage">No spam. Just meaningful updates as we grow.</small></form></section>
+  </main>
+
+  <footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark"><svg viewBox="0 0 56 56"><path d="M8 42h40L29 47 8 42Z" fill="#d7ad55"/><path d="M28 7v34" stroke="#f6f0df" stroke-width="2.2"/><path d="M26 11 10 36h16V11Z" fill="#e7bd62"/><path d="M30 15 46 36H30V15Z" fill="#f7f0df"/><path d="M5 42c7 3 13 3 20 0 7 3 14 3 26 0" fill="none" stroke="#f7f0df" stroke-width="1.6"/></svg></span><span class="brand-copy"><strong>ZAMBASULTA</strong><small>CONNECT MARKET</small></span></a><p>Bridging businesses, building trust — across our islands and communities.</p></div><div class="footer-links"><div><b>Explore</b><a href="#marketplace">Marketplace</a><a href="#heritage">Heritage</a><a href="#trade">Trade</a></div><div><b>For business</b><a href="#business">Business Hub</a><a href="#business">Become a seller</a><a href="#business">Seller support</a></div><div><b>Our platform</b><a href="#home">About ZAMBASULTA</a><a href="#home">Trust & safety</a><a href="#home">Contact</a></div></div></div><div class="footer-bottom"><span>© 2026 ZAMBASULTA Connect Market. All rights reserved.</span><span>One marketplace. Many communities. Shared opportunities.</span></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div id="modalContent"></div></section></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-head"><div><small>YOUR SELECTION</small><h2>Your cart <span id="drawerCount">(0)</span></h2></div><button id="cartClose" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"><div class="cart-empty"><span>⌑</span><b>Your cart is waiting</b><p>Add products to see them here.</p></div></div><div class="cart-summary"><div><span>Subtotal</span><b id="cartSubtotal">₱0.00</b></div><small>Shipping and payment options will be confirmed at checkout.</small><button class="button button-teal" id="checkoutBtn">Continue to checkout <span>→</span></button><p class="prototype-warning">Demo preview only — no real orders or payments are processed.</p></div></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
